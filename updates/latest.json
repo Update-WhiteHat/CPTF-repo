@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "repo": "Update-WhiteHat/CPTF-repo",
+  "updated_at": "2026-12-16T12:40:00+08:00",
+  "channels": {
+    "CPTF-3.0.0-native-r17-user-20261215": {
+      "seq": 3,
+      "version": "3.1.6",
+      "file": "updates/CPTF-3.1.6-hotfix-CPTF-3.0.0-native-r17-user-20261215-seq3.zip",
+      "sha256": "7c901ca1952b638fa55ef2709fffeff418abf837c256aed598828a3a6fc4a283",
+      "size": 447410,
+      "note": "r17 基线兼容更新：设置保存修复、报告目录恢复默认、MCP 侧栏加载修复、系统日志 CSV 导出、GitHub 更新验签暂存后强制重启；设备绑定授权需后端代码，不在 r17 既有前端白名单内，本补丁不改变 r17 的 CPTF1 激活逻辑。"
+    },
+    "CPTF-3.0.0-native-r13-20261215": {
+      "seq": 8,
+      "version": "3.1.6",
+      "file": "updates/CPTF-3.1.6-hotfix-CPTF-3.0.0-native-r13-20261215-seq8.zip",
+      "sha256": "edfe52d676742b048b681f79228c8dbf6f5a6c443ae48dac58ecbb12316d8477",
+      "size": 722256,
+      "note": "超管授权签发页新增 REQ2 设备请求码生成 CPTF2 设备绑定授权码；修复直接打开 V1 页面时 MCP 侧栏不加载；系统日志 CSV 导出；GitHub 更新验签暂存后强制重启。"
+    },
+    "CPTF-3.0.0-native-r18-user-20261216": {
+      "seq": 1,
+      "version": "3.1.6",
+      "file": "updates/CPTF-3.1.6-hotfix-CPTF-3.0.0-native-r18-user-20261216-seq1-fixed.zip",
+      "sha256": "df5602eb9cad11613f7c1d1095aa0f52c0ef683c1cea5bcffeb7fbe361198ca9",
+      "size": 722261,
+      "note": "用户版 r18 新基线首次远程更新包（含 MCP 侧栏修复）：启动检查 GitHub 最新版，验签暂存成功后自动倒计时重启。"
+    }
+  }
+}
