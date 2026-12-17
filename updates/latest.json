@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-17T15:22:20+08:00",
+  "updated_at": "2026-12-17T17:00:00+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -12,20 +12,20 @@
       "note": "r17 基线兼容更新：设置保存修复、报告目录恢复默认、MCP 侧栏加载修复、系统日志 CSV 导出、GitHub 更新验签暂存后强制重启；设备绑定授权需后端代码，不在 r17 既有前端白名单内，本补丁不改变 r17 的 CPTF1 激活逻辑。"
     },
     "CPTF-3.0.0-native-r13-20261215": {
-      "seq": 15,
-      "version": "3.1.8",
-      "file": "updates/CPTF-3.1.8-hotfix-CPTF-3.0.0-native-r13-20261215-seq15.zip",
-      "sha256": "69389bcd97b1171732759b9041ed4db2a84de3bc5a31c98105ac14e101fe05d3",
-      "size": 779833,
-      "note": "超管 3.1.8：更新后显示简要说明；模型失败卡去重；日志支持导入预览；缺失内置 Chromium 时自动开始安装。现有签名热更新不能携带浏览器二进制，本次由补丁触发已有安装器。"
+      "seq": 18,
+      "version": "3.1.11",
+      "file": "updates/CPTF-3.1.11-hotfix-CPTF-3.0.0-native-r13-20261215-seq18.zip",
+      "size": 787184,
+      "sha256": "a61cbb0a30bf996dc09b722f5a9cbcedc2930ab8b9dda90c1ccd1f640a374b25",
+      "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
     },
     "CPTF-3.0.0-native-r18-user-20261216": {
-      "seq": 3,
-      "version": "3.1.6",
-      "file": "updates/CPTF-3.1.6-hotfix-CPTF-3.0.0-native-r18-user-20261216-seq3.zip",
-      "sha256": "e31578a58e2a977bb7166dd21f7e1eee7a95a6aabaf9c3477caea0518a83ce08",
-      "size": 736050,
-      "note": "R18 用户基线首次运行展示模块操作指引；大版本更新指引时再次展示一次。修正新建项目的失败提示，重名时给出可操作说明，失败保留表单、取消不提交。保留 MCP 侧栏、日志导出和设备绑定授权；同基线可直接安装累计包。"
+      "seq": 4,
+      "version": "3.1.7",
+      "file": "updates/CPTF-3.1.7-hotfix-CPTF-3.0.0-native-r18-user-20261216-seq4.zip",
+      "size": 787560,
+      "sha256": "17c4971e13d2cf8accfbfc3d80a525b230bd20973bdd74ca0f5af371f9b4f95d",
+      "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
     }
   }
 }
