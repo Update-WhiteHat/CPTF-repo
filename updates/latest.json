@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-16T12:40:00+08:00",
+  "updated_at": "2026-12-17T09:21:19+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -20,12 +20,12 @@
       "note": "超管授权签发页新增 REQ2 设备请求码生成 CPTF2 设备绑定授权码；修复直接打开 V1 页面时 MCP 侧栏不加载；系统日志 CSV 导出；GitHub 更新验签暂存后强制重启。"
     },
     "CPTF-3.0.0-native-r18-user-20261216": {
-      "seq": 1,
+      "seq": 3,
       "version": "3.1.6",
-      "file": "updates/CPTF-3.1.6-hotfix-CPTF-3.0.0-native-r18-user-20261216-seq1-fixed.zip",
-      "sha256": "df5602eb9cad11613f7c1d1095aa0f52c0ef683c1cea5bcffeb7fbe361198ca9",
-      "size": 722261,
-      "note": "用户版 r18 新基线首次远程更新包（含 MCP 侧栏修复）：启动检查 GitHub 最新版，验签暂存成功后自动倒计时重启。"
+      "file": "updates/CPTF-3.1.6-hotfix-CPTF-3.0.0-native-r18-user-20261216-seq3.zip",
+      "sha256": "e31578a58e2a977bb7166dd21f7e1eee7a95a6aabaf9c3477caea0518a83ce08",
+      "size": 736050,
+      "note": "R18 用户基线首次运行展示模块操作指引；大版本更新指引时再次展示一次。修正新建项目的失败提示，重名时给出可操作说明，失败保留表单、取消不提交。保留 MCP 侧栏、日志导出和设备绑定授权；同基线可直接安装累计包。"
     }
   }
 }
