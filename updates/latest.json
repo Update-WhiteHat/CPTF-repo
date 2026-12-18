@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-18T21:46:38+08:00",
+  "updated_at": "2026-12-18T22:11:14+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -28,20 +28,20 @@
       "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
     },
     "CPTF-3.0.0-native-r20-user-20261217": {
-      "seq": 9,
-      "version": "3.2.13",
-      "file": "updates/CPTF-3.2.13-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq9.zip",
-      "sha256": "83c945d7a955ab98ef0d82c2d3b0e3af19cde3a0db79735a609cef47093cf728",
-      "size": 6076260,
-      "note": "修复覆盖收口与 worker 空转：覆盖终态按全部配置链判定；启动自动初始化 21 条覆盖行；worker 提示强制收口并留出 6 轮工具预算；交接简报注入未终态覆盖链；平台兜底将已有真实探测/证据但未调用 set_coverage 的链推进到 VERIFYING（不代判 HIT/MISS/无入口）；JS 侦察修复跨域脚本提取与结果合并、支持外部静态脚本只读抓取。版本号 v3.2.13。"
+      "seq": 10,
+      "version": "3.2.14",
+      "file": "updates/CPTF-3.2.14-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq10.zip",
+      "sha256": "318e155ffab1567c87ab9e01de67dc1f0438d69419ee1105d8274de27b732554",
+      "size": 6077797,
+      "note": "修复 Burp 与浏览器使用：burp_replay/burp_history 开放到 recon worker，可直接走本机 Burp 代理 8080 留痕；修复本机 Burp 代理 HTTPS 证书校验失败；worker 提示优先使用 browser_open/browser_eval 与 burp_replay，减少只读本地 proof 空转。版本号 v3.2.14。"
     },
     "CPTF-3.0.0-native-r20-admin-20261217": {
-      "seq": 9,
-      "version": "3.2.13",
-      "file": "updates/CPTF-3.2.13-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq9.zip",
-      "sha256": "db57cccfc15b0851245816d07aa57688b1eeb07b93d2c45897282dd745c7f426",
-      "size": 6076261,
-      "note": "修复覆盖收口与 worker 空转：覆盖终态按全部配置链判定；启动自动初始化 21 条覆盖行；worker 提示强制收口并留出 6 轮工具预算；交接简报注入未终态覆盖链；平台兜底将已有真实探测/证据但未调用 set_coverage 的链推进到 VERIFYING（不代判 HIT/MISS/无入口）；JS 侦察修复跨域脚本提取与结果合并、支持外部静态脚本只读抓取。版本号 v3.2.13。"
+      "seq": 10,
+      "version": "3.2.14",
+      "file": "updates/CPTF-3.2.14-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq10.zip",
+      "sha256": "1ec0a264923904d47c8cdd4ba965973f3c48b792c8fd34a82a1b32e2044c1dd3",
+      "size": 6077798,
+      "note": "修复 Burp 与浏览器使用：burp_replay/burp_history 开放到 recon worker，可直接走本机 Burp 代理 8080 留痕；修复本机 Burp 代理 HTTPS 证书校验失败；worker 提示优先使用 browser_open/browser_eval 与 burp_replay，减少只读本地 proof 空转。版本号 v3.2.14。"
     }
   }
 }
