@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-19T00:35:37+08:00",
+  "updated_at": "2026-12-19T00:50:30+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -28,20 +28,20 @@
       "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
     },
     "CPTF-3.0.0-native-r20-user-20261217": {
-      "seq": 13,
-      "version": "3.2.17",
-      "file": "updates/CPTF-3.2.17-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq13.zip",
-      "sha256": "7ec6e48d884e35432f3a714fadd45fe36d91f0273d076d768ad25c0237585be1",
-      "size": 6115089,
-      "note": "登录/人机挑战内置自动求解分支（takeover_request 先自动解，失败才人工）；授权下发切回公网在线 challenge/confirm 方案（rhn 206.187.223.101:53848，兼容离线 CPTF2 回退）；保留内置浏览器按项目选择标签修复。版本号 v3.2.17。"
+      "seq": 14,
+      "version": "3.2.18",
+      "file": "updates/CPTF-3.2.18-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq14.zip",
+      "sha256": "a32a77262862155e88c63eba693413786ff081600af0b1af498cde64d0cadee8",
+      "size": 6128699,
+      "note": "超管版「授权签发」固化公网在线签发：CPTF-DEV1 → LIC1，支持签发/续期/查看状态/作废未用码；服务器管理接口使用 Ed25519 签发者密钥签名鉴权；保留离线 CPTF2 签发。版本号 v3.2.18。"
     },
     "CPTF-3.0.0-native-r20-admin-20261217": {
-      "seq": 13,
-      "version": "3.2.17",
-      "file": "updates/CPTF-3.2.17-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq13.zip",
-      "sha256": "2602d42b2c85d45ce21fd3a50843ad4a7e5d193c9170fdb3a0404f39a30160f9",
-      "size": 6115090,
-      "note": "登录/人机挑战内置自动求解分支（takeover_request 先自动解，失败才人工）；授权下发切回公网在线 challenge/confirm 方案（rhn 206.187.223.101:53848，兼容离线 CPTF2 回退）；保留内置浏览器按项目选择标签修复。版本号 v3.2.17。"
+      "seq": 14,
+      "version": "3.2.18",
+      "file": "updates/CPTF-3.2.18-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq14.zip",
+      "sha256": "d3ae5aaf088c595b22c6b5a3feb2d89585e87863e4e65add3b2ac04769ce5f61",
+      "size": 6128700,
+      "note": "超管版「授权签发」固化公网在线签发：CPTF-DEV1 → LIC1，支持签发/续期/查看状态/作废未用码；服务器管理接口使用 Ed25519 签发者密钥签名鉴权；保留离线 CPTF2 签发。版本号 v3.2.18。"
     }
   }
 }
