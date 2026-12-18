@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-17T17:00:00+08:00",
+  "updated_at": "2026-12-18T11:30:00+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -26,6 +26,22 @@
       "size": 787560,
       "sha256": "17c4971e13d2cf8accfbfc3d80a525b230bd20973bdd74ca0f5af371f9b4f95d",
       "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
+    },
+    "CPTF-3.0.0-native-r20-user-20261217": {
+      "seq": 3,
+      "version": "3.2.7",
+      "file": "updates/CPTF-3.2.7-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq3.zip",
+      "sha256": "0e2b4d7641f2311419b77cc0e9387a27b3bb156ac674cf1ca23c90cfdb5b0f90",
+      "size": 5898929,
+      "note": "签名核心快照：内置浏览器工具（browser_open/eval/status/close/screenshot/inject/type_credential）在验证阶段也可用；browser_open/browser_status 的 running 改名 browser_running，不再被通用执行判定误记成失败。含此前全部热更：反馈表 7 条修复、登录挑战死锁修复、MCP stdio 并发串行化、browser_open 回传 target、底部面板吸底可拖、侧栏分组收纳、资产地图只读探测字段、版本接口报生效版本等。版本号统一为 v3.2.7。"
+    },
+    "CPTF-3.0.0-native-r20-admin-20261217": {
+      "seq": 3,
+      "version": "3.2.7",
+      "file": "updates/CPTF-3.2.7-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq3.zip",
+      "sha256": "8cc3bb707ac0d48e42b429dfae335330510432ba388a53e3031e97a15223991f",
+      "size": 5898930,
+      "note": "签名核心快照：内置浏览器工具（browser_open/eval/status/close/screenshot/inject/type_credential）在验证阶段也可用；browser_open/browser_status 的 running 改名 browser_running，不再被通用执行判定误记成失败。含此前全部热更：反馈表 7 条修复、登录挑战死锁修复、MCP stdio 并发串行化、browser_open 回传 target、底部面板吸底可拖、侧栏分组收纳、资产地图只读探测字段、版本接口报生效版本等。版本号统一为 v3.2.7。"
     }
   }
 }
