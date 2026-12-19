@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-19T00:50:30+08:00",
+  "updated_at": "2026-12-19T21:25:38+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -28,20 +28,20 @@
       "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
     },
     "CPTF-3.0.0-native-r20-user-20261217": {
-      "seq": 14,
-      "version": "3.2.18",
-      "file": "updates/CPTF-3.2.18-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq14.zip",
-      "sha256": "a32a77262862155e88c63eba693413786ff081600af0b1af498cde64d0cadee8",
-      "size": 6128699,
-      "note": "超管版「授权签发」固化公网在线签发：CPTF-DEV1 → LIC1，支持签发/续期/查看状态/作废未用码；服务器管理接口使用 Ed25519 签发者密钥签名鉴权；保留离线 CPTF2 签发。版本号 v3.2.18。"
+      "seq": 16,
+      "version": "3.2.20",
+      "file": "updates/CPTF-3.2.20-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq16.zip",
+      "sha256": "6b960348d1bd1d07a9547439436326797d3709ee52abb3acd84f2ed041627b3c",
+      "size": 12240630,
+      "note": "探途热更新：统一页面、激活页与窗口抬头为「探君之路，行之坦途~」，优化中文界面字体显示与清晰度；优化 Agent 集群加载速度，降低并发启动抖动并复用工具链检查；延续目录/文件类漏洞链、场景化 Burp 自动确认、KeyBroker 轮转密钥、驻留协调/监视与多角色编排、组件供应链动态分析及 GitHub 同组件搜索能力。版本号 v3.2.20。"
     },
     "CPTF-3.0.0-native-r20-admin-20261217": {
-      "seq": 14,
-      "version": "3.2.18",
-      "file": "updates/CPTF-3.2.18-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq14.zip",
-      "sha256": "d3ae5aaf088c595b22c6b5a3feb2d89585e87863e4e65add3b2ac04769ce5f61",
-      "size": 6128700,
-      "note": "超管版「授权签发」固化公网在线签发：CPTF-DEV1 → LIC1，支持签发/续期/查看状态/作废未用码；服务器管理接口使用 Ed25519 签发者密钥签名鉴权；保留离线 CPTF2 签发。版本号 v3.2.18。"
+      "seq": 16,
+      "version": "3.2.20",
+      "file": "updates/CPTF-3.2.20-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq16.zip",
+      "sha256": "b8ad607ecdb4de06d0298077b1e31a91632fb766ec6e8adeee883fc45e0c90c0",
+      "size": 12240631,
+      "note": "探途热更新：超管侧与用户侧同步统一页面、激活页与窗口抬头为「探君之路，行之坦途~」，优化中文界面字体显示与清晰度；优化 Agent 集群加载速度，降低并发启动抖动并复用工具链检查；延续目录/文件类漏洞链、场景化 Burp 自动确认、KeyBroker 轮转密钥、驻留协调/监视与多角色编排、组件供应链动态分析及 GitHub 同组件搜索能力，并固化公网在线签发。版本号 v3.2.20。"
     }
   }
 }
