@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-20T00:30:00+08:00",
+  "updated_at": "2026-12-20T23:56:01+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -28,20 +28,20 @@
       "note": "内置浏览器自动安装状态不再留空，失败时可在内置浏览器模块重试；日志支持运行日志、事件日志、全局日志三种导出；列表指引改为结构化数据并长期保留；首次运行使用可视化步骤引导。"
     },
     "CPTF-3.0.0-native-r20-user-20261217": {
-      "seq": 17,
-      "version": "3.2.21",
-      "file": "updates/CPTF-3.2.21-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq17.zip",
-      "sha256": "4a0070f0811ce71a468ad368d9b8767023a46c9142bdf9cfb5d2527187b80e0b",
-      "size": 6428511,
-      "note": "探途热更新：统一回填“探君之路，行之坦途~”品牌文案，修复中文字体显示与清晰度，优化 Agent 集群加载速度与工具链探查；继续加快目录/文件类漏洞链路。版本号 v3.2.21。"
+      "seq": 19,
+      "version": "3.2.22",
+      "file": "updates/CPTF-3.2.22-hotfix-CPTF-3.0.0-native-r20-user-20261217-seq19.zip",
+      "sha256": "38ec03f1e91f85422a1489f21dbb30f55d06b0cf761dde6d935caf704f4e01fa",
+      "size": 12256041,
+      "note": "探途热更新：取消累计 token/时长硬闸门与看门狗自动重派次数限制，Agent lane 在上下文交接后继续执行至覆盖链形成可信终态；同步更新受保护执行核心、Agent 组状态展示与相关脚本。版本号 v3.2.22。"
     },
     "CPTF-3.0.0-native-r20-admin-20261217": {
-      "seq": 17,
-      "version": "3.2.21",
-      "file": "updates/CPTF-3.2.21-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq17.zip",
-      "sha256": "bc72979f06808aa1b300729d01712c7b52e3f80a813f01538f902b368393a027",
-      "size": 6428512,
-      "note": "探途热更新：超管侧与用户侧同步统一“探君之路，行之坦途~”品牌文案，修复中文字体显示与清晰度，优化 Agent 集群加载速度与工具链探查，并在超管侧固化登录/人机挑战分支的自主处理逻辑。版本号 v3.2.21。"
+      "seq": 19,
+      "version": "3.2.22",
+      "file": "updates/CPTF-3.2.22-hotfix-CPTF-3.0.0-native-r20-admin-20261217-seq19.zip",
+      "sha256": "ca1ed9473df7979aecae1c1b8572b1977f87d0bd2d2447fa3ef9532f305288d1",
+      "size": 12256042,
+      "note": "探途热更新：取消累计 token/时长硬闸门与看门狗自动重派次数限制，Agent lane 在上下文交接后继续执行至覆盖链形成可信终态；同步更新受保护执行核心、Agent 组状态展示与相关脚本。版本号 v3.2.22。"
     }
   }
 }
