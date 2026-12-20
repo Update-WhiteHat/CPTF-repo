@@ -1,0 +1,20 @@
+{
+  "_comment": "v1.4.0 MCP 配置模板：路径全部占位符化（v1.3.1 的 13+ 处写死路径由此治理）。部署时用 scripts/init.py 替换 {{CPTF_ROOT}}/{{NODE_BIN}}/{{PYTHON_BIN}}，或手工替换。scope 白名单按目标改。",
+  "mcpServers": {
+    "cptf-cdp": {
+      "command": "{{NODE_BIN}}",
+      "args": ["{{CPTF_ROOT}}/mcp-servers/cdp_mcp_server.js"],
+      "env": {
+        "CDP_HOST": "127.0.0.1",
+        "CDP_PORT": "9222",
+        "CPTF_SCOPE_URLS": "https://example.target.com,app://target",
+        "CPTF_AUDIT_DIR": "{{CPTF_ROOT}}/audits/target",
+        "CPTF_ALLOW_REVEAL": "0"
+      }
+    },
+    "cptf-frida": {
+      "command": "{{PYTHON_BIN}}",
+      "args": ["{{CPTF_ROOT}}/mcp-servers/frida_mcp_server.py"]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# 仅桌面打包用（服务器运行只需 backend/requirements.txt）
+pywebview>=5.0
+pyinstaller>=6.0

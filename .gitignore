@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build*/
+dist*/
+*.db
+*.log
+secrets.json
+_crlf_probe*
+node_modules/
+.pytest_cache/

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPTF · 工作流聚合平台</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/styles.css?v=0.9.20">
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-resizer" id="sidebar-resizer" title="拖动调整侧栏宽度（双击复位）"></div>
+    <aside class="sidebar">
+      <a class="brand" href="#/home">
+        <img class="logo-img" src="/static/favicon.png" alt="CPTF">
+        <span class="brand-text"><strong>CPTF</strong><small>工作流聚合平台 <span id="app-version">v0.9.3</span></small></span>
+      </a>
+
+      <nav class="side-nav" id="nav">
+        <a href="#/home" data-page="home"><span class="ico">⌂</span>主页</a>
+        <a href="#/overview" data-page="overview"><span class="ico">▤</span>总览</a>
+        <a href="#/desktop" data-page="desktop"><span class="ico">▣</span>客户端工作流<span class="wf-pop" title="在独立窗口打开" data-popwin="#/desktop" onclick="event.preventDefault();event.stopPropagation();(window.pywebview && window.pywebview.api) ? window.pywebview.api.open_standalone(this.dataset.popwin) : window.open(location.origin + '/?standalone=1' + this.dataset.popwin, '_blank')">⧉</span></a>
+        <a href="#/web" data-page="web"><span class="ico">◍</span>Web 工作流<span class="wf-pop" title="在独立窗口打开" data-popwin="#/web" onclick="event.preventDefault();event.stopPropagation();(window.pywebview && window.pywebview.api) ? window.pywebview.api.open_standalone(this.dataset.popwin) : window.open(location.origin + '/?standalone=1' + this.dataset.popwin, '_blank')">⧉</span></a>
+        <a href="#/agents" data-page="agents"><span class="ico">⚑</span>Agent 组</a>
+        <a href="#/orchestrate" data-page="orchestrate"><span class="ico">⚖</span>自主编排</a>
+        <a href="#/syslog" data-page="syslog"><span class="ico">▦</span>系统日志<span class="badge" id="syslog-badge" style="display:none"></span></a>
+      </nav>
+
+      <section class="side-section">
+        <div class="side-title">MCP 工具 <span class="muted" id="mcp-count"></span></div>
+        <div class="side-mcp" id="sidebar-mcp"></div>
+      </section>
+
+      <section class="side-section agent">
+        <div class="side-title">模型状态</div>
+        <div class="model-status" id="model-status"></div>
+        <label>默认 Agent
+          <select id="agent-profile"></select>
+        </label>
+        <label class="effort">思考强度
+          <select id="thinking-mode">
+            <option value="off">关闭</option>
+            <option value="low">低</option>
+            <option value="medium">中</option>
+            <option value="high">高</option>
+          </select>
+          <span class="muted mini" id="thinking-hint"></span>
+        </label>
+        <div class="side-actions">
+          <button class="btn ghost" id="add-provider">添加模型</button>
+          <button class="btn ghost" id="import-cc-switch">导入 cc switch</button>
+          <button class="btn ghost" id="test-model">测试默认模型</button>
+        </div>
+        <input id="cc-switch-file" type="file" accept="application/json" hidden>
+      </section>
+
+      <div class="side-actions" style="grid-template-columns:1fr">
+        <button class="btn ghost" id="open-settings" type="button">⚙ 设置</button>
+      </div>
+      <p class="side-foot">仅限已确认授权的 SRC / 众测范围。政府类资产默认拒绝，危险动作需人工审批。</p>
+    </aside>
+
+    <main id="view"></main>
+  </div>
+
+  <dialog class="modal" id="provider-dialog">
+    <form method="dialog" id="provider-form" class="modal-body">
+      <div class="modal-head">
+        <h2>添加模型</h2>
+        <p class="muted">支持 OpenAI 兼容网关（含公司 OneAPI）与 Anthropic 接口。Key 只保存在本机。</p>
+      </div>
+      <label>供应商名称<input type="text" name="name" placeholder="例如 本地 Qwen3 / OneAPI" required></label>
+      <label>模型 ID<input type="text" name="model" placeholder="例如 qwen3-8b、gpt-4o-mini" required></label>
+      <label>API Base URL<input type="text" name="base_url" placeholder="http://127.0.0.1:11434/v1"></label>
+      <label>API Key<input type="password" name="api_key" placeholder="sk-...（本地端点可留空）" autocomplete="off"></label>
+      <details style="margin-top:6px"><summary class="muted mini">通用配置导入（JSON / TOML / cc-switch / codex 全格式）</summary>
+        <textarea id="toml-import" class="mini-input" rows="4" style="margin-top:6px" placeholder='粘贴任意模型配置：codex TOML（[model."x"] + api_backend="responses" 自动识别）、cc-switch JSON、Claude Code env、中转站单条均可'></textarea>
+        <button type="button" class="btn ghost mini" id="toml-import-btn" style="margin-top:6px">识别并导入</button>
+      </details>
+      <p class="modal-msg" id="provider-msg"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>取消</button>
+        <button class="btn" value="save" id="provider-save">保存</button>
+      </div>
+    </form>
+    <div class="provider-current" id="provider-current"></div>
+    <div class="modal-split"><span>或 粘贴配置导入</span></div>
+    <form id="provider-import-form" class="modal-body import-body">
+      <p class="muted mini">直接粘中转站 / cc-switch / Claude Code 的配置，或本地模型：
+        <code>{"name":"本地 Qwen3","base_url":"http://127.0.0.1:11434/v1","model":"qwen3-8b"}</code>
+      </p>
+      <textarea name="payload" rows="4" placeholder='{
+  "name": "本地 Qwen3 (llama.cpp)",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen3-8b",
+  "api_key": ""
+}'></textarea>
+      <label class="check-row"><input type="checkbox" name="set_default" checked> 导入后设为默认模型（agent 立即使用）</label>
+      <p class="modal-msg" id="provider-import-msg"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close-provider>关闭</button>
+        <button type="button" class="btn" id="provider-import-save">导入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-backdrop" data-close="1"></div>
+    <aside class="drawer-panel" id="drawer-body"></aside>
+  </div>
+
+  <dialog class="modal" id="settings-dialog">
+    <form method="dialog" class="modal-body" id="settings-form">
+      <div class="modal-head">
+        <h2>设置</h2>
+        <p class="muted">常规偏好、产物目录、对话记忆。关窗口默认进托盘，不退出平台。</p>
+      </div>
+      <div class="form-grid">
+        <label>主题
+          <select id="set-theme">
+            <option value="dark">深色（护眼）</option>
+            <option value="light">浅色</option>
+            <option value="system">跟随系统</option>
+          </select>
+        </label>
+        <label>字体大小
+          <select id="set-font">
+            <option value="90">偏小</option>
+            <option value="100">默认</option>
+            <option value="110">偏大</option>
+            <option value="120">更大</option>
+          </select>
+        </label>
+        <label class="full">报告 / 产物根目录
+          <input id="set-report-root" type="text" placeholder="例如 E:\1.1CPTF\reports">
+        </label>
+        <label class="full muted mini" id="set-data-dir"></label>
+        <label class="check-row full"><input id="set-autostart" type="checkbox"> 开机自启动</label>
+        <label class="check-row full"><input id="set-tray" type="checkbox"> 点 × 最小化到托盘（后台继续跑任务）</label>
+        <label class="check-row full"><input id="set-full-access" type="checkbox"> 允许完全访问（越出工作区读取，全量审计）</label>
+        <label class="full">HIT 报告收件邮箱
+          <input id="set-report-email" type="text" placeholder="例如 you@qq.com（HIT 后发完整报告）">
+        </label>
+      </div>
+      <p class="muted mini" id="set-token-hint"></p>
+      <p class="modal-msg" id="settings-msg"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="set-compact">压缩对话记忆</button>
+        <button class="btn ghost" value="cancel">关闭</button>
+        <button class="btn" type="button" id="set-save">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cptf-confirm">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2>来自CPTF的提示</h2>
+        <p class="muted" id="cptf-confirm-text"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel">取消</button>
+        <button class="btn" value="ok" id="cptf-confirm-ok">确定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cptf-alert">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2>来自CPTF的提示</h2>
+        <p class="muted" id="cptf-alert-text"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" value="ok" id="cptf-alert-ok">知道了</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cptf-prompt">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2>来自CPTF的提示</h2>
+        <p class="muted" id="cptf-prompt-text"></p>
+        <input class="field" id="cptf-prompt-input" type="text" autocomplete="off">
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel">取消</button>
+        <button class="btn" value="ok" id="cptf-prompt-ok">确定</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/static/wait-tips.js?v=0.9.20"></script>
+  <script src="/static/app.js?v=0.9.20"></script>
+</body>
+</html>

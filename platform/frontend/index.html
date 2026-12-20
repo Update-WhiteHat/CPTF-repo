@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探途 · 探寻归途，前路一片坦途~</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/styles.css?v=3.1.13-seq20">
+  <link rel="stylesheet" href="/static/styles-v1.css?v=3.1.13-seq20">
+  <link rel="stylesheet" href="/static/xterm.css?v=3.1.13-seq20">
+  <link rel="stylesheet" href="/static/license-gate.css?v=bound-code-1">
+</head>
+<body>
+  <div class="app">
+    <div class="app-toolbar" id="app-toolbar">
+      <span class="tb-brand">探途</span>
+      <span class="tb-license" id="tb-license"></span>
+      <button type="button" data-tb="#/files">文件</button>
+      <button type="button" data-tb="#/terminal">终端</button>
+      <button type="button" data-tb="#/review">审核</button>
+      <button type="button" data-tb="#/syslog">日志</button>
+      <button type="button" data-tb="#/vault">凭据</button>
+      <button type="button" data-tb="#/license-batch" id="tb-license-batch" style="display:none">授权签发</button>
+      <span class="tb-grow"></span>
+      <span class="tb-ver" id="tb-version">v2.0.2</span>
+      <button type="button" id="tb-guide" data-guide-topic="" aria-haspopup="dialog" hidden>操作指引</button>
+      <button type="button" id="tb-shortcuts" title="快捷键（F1）">快捷键</button>
+      <button type="button" id="tb-reload" title="重载前端">重载</button>
+      <button type="button" id="tb-quit" title="退出程序">退出</button>
+    </div>
+    <div class="sidebar-resizer" id="sidebar-resizer" title="拖动调整侧栏宽度（双击复位）"></div>
+    <aside class="sidebar">
+      <a class="brand" href="#/home">
+        <img class="logo-img" src="/static/favicon.png" alt="探途">
+        <span class="brand-text"><strong>探途<span class="edition-tag" id="edition-tag"></span></strong><small>探寻归途，前路一片坦途~ <span id="app-version">v—</span></small></span>
+      </a>
+
+      <nav class="side-nav" id="nav">
+        <a href="#/home" data-page="home"><span class="ico">⌂</span>主页</a>
+        <a href="#/overview" data-page="overview"><span class="ico">▤</span>总览</a>
+        <a href="#/asset-map" data-page="asset-map"><span class="ico">◉</span>资产集群</a>
+        <a href="#/desktop" data-page="desktop"><span class="ico">▣</span>客户端工作流<span class="wf-pop" title="在独立窗口打开" data-popwin="#/desktop" onclick="event.preventDefault();event.stopPropagation();(window.pywebview && window.pywebview.api) ? window.pywebview.api.open_standalone(this.dataset.popwin) : window.open(location.origin + '/?standalone=1' + this.dataset.popwin, '_blank')">⧉</span></a>
+        <a href="#/web" data-page="web"><span class="ico">◍</span>Web 工作流<span class="wf-pop" title="在独立窗口打开" data-popwin="#/web" onclick="event.preventDefault();event.stopPropagation();(window.pywebview && window.pywebview.api) ? window.pywebview.api.open_standalone(this.dataset.popwin) : window.open(location.origin + '/?standalone=1' + this.dataset.popwin, '_blank')">⧉</span></a>
+        <a href="#/agents" data-page="agents"><span class="ico">⚑</span>Agent 组</a>
+        <a href="#/orchestrate" data-page="orchestrate"><span class="ico">⚖</span>自主编排</a>
+        <a href="#/files" data-page="files"><span class="ico">▤</span>文件与预览</a>
+        <a href="#/review" data-page="review"><span class="ico">⇄</span>改动审核<span class="badge" id="patch-badge" style="display:none"></span></a>
+        <a href="#/browser" data-page="browser"><span class="ico">◫</span>内置浏览器</a>
+        <a href="#/takeover" data-page="takeover"><span class="ico">⌁</span>登录接管</a>
+        <a href="#/terminal" data-page="terminal"><span class="ico">▮</span>终端</a>
+        <a href="#/vault" data-page="vault"><span class="ico">⚿</span>凭据库</a>
+        <a href="#/license-batch" data-page="license-batch" id="nav-license-batch" style="display:none"><span class="ico">⚿</span>授权签发</a>
+        <a href="#/logs" data-page="logs"><span class="ico">▦</span>运行日志<span class="badge" id="syslog-badge" style="display:none"></span></a>
+
+        <!-- 同类功能收纳：Skills / 插件商城 / MCP 工具 收进一个可折叠分组，侧栏不再平铺散乱。
+             链接仍是 #nav a[data-page]，路由与导航高亮不受影响。 -->
+        <details class="side-group" id="side-ext-group">
+          <summary class="side-group-title"><span class="ico">⚙</span>工具与扩展</summary>
+          <a href="#/skills" data-page="skills"><span class="ico">⚙</span>Skills</a>
+          <a href="#/market" data-page="market"><span class="ico">⊞</span>插件商城</a>
+          <section class="side-section">
+            <div class="side-title">MCP 工具 <span class="muted" id="mcp-count"></span></div>
+            <div class="side-mcp" id="sidebar-mcp"></div>
+          </section>
+        </details>
+      </nav>
+
+      <section class="side-section agent">
+        <div class="side-title">模型状态</div>
+        <div class="model-status" id="model-status"></div>
+        <label>默认 Agent
+          <select id="agent-profile"></select>
+        </label>
+        <div class="side-effort" id="side-effort" hidden>
+          <span class="muted mini">思考强度</span>
+          <span class="side-effort-value" id="side-effort-value">中</span>
+          <button type="button" class="mini-btn" id="side-effort-change">更改</button>
+        </div>
+        <div class="side-actions">
+          <button class="btn ghost" id="add-provider">添加模型</button>
+          <button class="btn ghost" id="import-cc-switch">导入 cc switch</button>
+          <button class="btn ghost" id="scan-cc-switch" type="button" title="只读扫描本机 cc-switch 配置，不回显密钥">扫描 CCswitch</button>
+          <button class="btn ghost" id="test-model">测试默认模型</button>
+        </div>
+        <input id="cc-switch-file" type="file" accept="application/json" hidden>
+      </section>
+
+      <div class="side-actions" style="grid-template-columns:1fr">
+        <button class="btn ghost" id="open-settings" type="button">⚙ 设置</button>
+      </div>
+      <p class="side-foot">仅限已确认授权的 SRC / 众测范围。政府类资产默认拒绝，危险动作需人工审批。</p>
+    </aside>
+
+    <main id="view"></main>
+  </div>
+
+  <dialog class="modal" id="provider-dialog">
+    <form method="dialog" id="provider-form" class="modal-body">
+      <div class="modal-head">
+        <h2>添加模型</h2>
+        <p class="muted">支持 OpenAI 兼容网关（含公司 OneAPI）与 Anthropic 接口。Key 只保存在本机。</p>
+      </div>
+      <label>供应商名称<input type="text" name="name" placeholder="例如 本地 Qwen3 / OneAPI" required></label>
+      <label>模型 ID<input type="text" name="model" list="model-list-options" placeholder="例如 qwen3-8b、gpt-4o-mini" required></label>
+      <datalist id="model-list-options"></datalist>
+      <button type="button" class="btn ghost mini" id="fetch-models-btn" style="margin-top:-4px">获取模型列表</button>
+      <label>推理档位
+        <select name="reasoning_mode">
+          <option value="auto">自动（按模型家族识别）</option>
+          <option value="on">强制支持 reasoning_effort</option>
+          <option value="off">禁用推理档位</option>
+        </select>
+        <span class="muted mini">中转站改了模型名导致识别不了时选「强制」；模型本身不支持时选「禁用」。</span>
+      </label>
+      <label>API Base URL<input type="text" name="base_url" placeholder="http://127.0.0.1:11434/v1"></label>
+      <label>API Key<input type="password" name="api_key" placeholder="sk-...（本地端点可留空）" autocomplete="off"></label>
+      <details style="margin-top:6px"><summary class="muted mini">通用配置导入（JSON / TOML / cc-switch / codex 全格式）</summary>
+        <textarea id="toml-import" class="mini-input" rows="4" style="margin-top:6px" placeholder='粘贴任意模型配置：codex TOML（[model."x"] + api_backend="responses" 自动识别）、cc-switch JSON、Claude Code env、中转站单条均可'></textarea>
+        <button type="button" class="btn ghost mini" id="toml-import-btn" style="margin-top:6px">识别并导入</button>
+      </details>
+      <p class="modal-msg" id="provider-msg"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>取消</button>
+        <button class="btn" value="save" id="provider-save">保存</button>
+      </div>
+    </form>
+    <div class="provider-current" id="provider-current"></div>
+    <div class="modal-split"><span>或 粘贴配置导入</span></div>
+    <form id="provider-import-form" class="modal-body import-body">
+      <p class="muted mini">直接粘中转站 / cc-switch / Claude Code 的配置，或本地模型：
+        <code>{"name":"本地 Qwen3","base_url":"http://127.0.0.1:11434/v1","model":"qwen3-8b"}</code>
+      </p>
+      <textarea name="payload" rows="4" placeholder='{
+  "name": "本地 Qwen3 (llama.cpp)",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen3-8b",
+  "api_key": ""
+}'></textarea>
+      <label class="check-row"><input type="checkbox" name="set_default" checked> 导入后设为默认模型（agent 立即使用）</label>
+      <p class="modal-msg" id="provider-import-msg"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close-provider>关闭</button>
+        <button type="button" class="btn" id="provider-import-save">导入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-backdrop" data-close="1"></div>
+    <aside class="drawer-panel" id="drawer-body"></aside>
+  </div>
+
+  <dialog class="modal" id="settings-dialog">
+    <form method="dialog" class="modal-body" id="settings-form">
+      <div class="modal-head">
+        <h2>设置</h2>
+        <p class="muted">常规偏好、产物目录、对话记忆。关窗口默认进托盘，不退出平台。</p>
+      </div>
+      <div class="form-grid">
+        <label>主题
+          <select id="set-theme">
+            <option value="dark">深色（护眼）</option>
+            <option value="light">浅色</option>
+            <option value="system">跟随系统</option>
+          </select>
+        </label>
+        <label>字体大小
+          <select id="set-font">
+            <option value="90">偏小</option>
+            <option value="100">默认</option>
+            <option value="110">偏大</option>
+            <option value="120">更大</option>
+          </select>
+        </label>
+        <label class="full">报告 / 产物根目录
+          <input id="set-report-root" type="text" placeholder="例如 E:\1.1探途\reports；留空恢复默认路径">
+        </label>
+        <label class="full muted mini" id="set-data-dir"></label>
+        <label class="check-row full"><input id="set-autostart" type="checkbox"> 开机自启动</label>
+        <label class="check-row full"><input id="set-tray" type="checkbox"> 点 × 最小化到托盘（后台继续跑任务）</label>
+        <label class="check-row full"><input id="set-full-access" type="checkbox"> 允许完全访问（越出工作区读取，全量审计）</label>
+        <label class="full">HIT 报告收件邮箱（在凭据库中修改）
+          <input id="set-report-email" type="text" readonly placeholder="请到凭据库配置报告收件邮箱">
+        </label>
+        <details class="full" id="set-mail-transport">
+          <summary>邮件发送配置与验收</summary>
+          <p class="muted mini">SMTP 登录邮箱和授权码在“凭据库 → 邮件发送凭据”中手工配置并本机加密保存。无需 PowerShell、环境变量或重启。授权码不是 QQ 登录密码。</p>
+          <button type="button" class="btn ghost" id="set-mail-vault">打开凭据库配置 SMTP</button>
+          <p id="set-mail-readiness" class="muted mini"></p>
+          <button type="button" class="btn ghost" id="set-mail-test">发送测试邮件</button>
+          <p id="set-mail-msg" class="muted mini"></p>
+        </details>
+        <label class="full">多开实例（独立库 / 凭据 / 工作区 / 端口）
+          <span class="muted mini">当前实例：<b id="set-instance-name">default</b>。每个实例可配置不同模型网关（如 oneapi / ntrapi），互不串线；新实例会打开独立窗口。</span>
+          <span id="set-instance-list" class="download-list"></span>
+          <span class="inline-form">
+            <input id="set-instance-new" class="mini-input" type="text" placeholder="新实例名，如 ntrapi">
+            <button type="button" class="btn ghost mini" id="set-instance-launch">启动新实例</button>
+          </span>
+          <span class="muted mini" id="set-instance-msg"></span>
+        </label>
+        <label class="full">热更新（改代码不用重打包）
+          <span class="muted mini">保护版只接受绑定安装基线的签名补丁，前端和核心统一重启生效。数据目录不动。</span>
+          <span id="set-hotupdate" class="download-list"></span>
+        </label>
+      </div>
+      <p class="muted mini" id="set-token-hint"></p>
+      <p class="modal-msg" id="settings-msg"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="settings-guide" data-guide-topic="settings" aria-haspopup="dialog" hidden>设置与更新指引</button>
+        <button class="btn ghost" type="button" id="set-compact">压缩对话记忆</button>
+        <button class="btn ghost" value="cancel">关闭</button>
+        <button class="btn" type="button" id="set-save">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cptf-confirm">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2>来自探途的提示</h2>
+        <p class="muted" id="cptf-confirm-text"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel">取消</button>
+        <button class="btn" value="ok" id="cptf-confirm-ok">确定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cptf-alert">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2>来自探途的提示</h2>
+        <p class="muted" id="cptf-alert-text"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" value="ok" id="cptf-alert-ok">知道了</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cptf-prompt">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2>来自探途的提示</h2>
+        <p class="muted" id="cptf-prompt-text"></p>
+        <input class="field" id="cptf-prompt-input" type="text" autocomplete="off">
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel">取消</button>
+        <button class="btn" value="ok" id="cptf-prompt-ok">确定</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="module-guide" aria-labelledby="module-guide-title">
+    <form method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2 id="module-guide-title">操作指引</h2>
+        <p class="muted">默认显示当前模块，也可以切换目录。查看指引不会修改设置或启动任务。</p>
+      </div>
+      <label>模块目录 <select id="module-guide-topic" autofocus></select></label>
+      <article id="module-guide-content" aria-labelledby="module-guide-chapter"></article>
+      <div class="modal-actions"><button class="btn ghost" value="close">关闭</button></div>
+    </form>
+  </dialog>
+  <script type="application/json" id="module-guide-data">
+{
+  "home": [
+    "主页与首次使用",
+    "开始对话，或了解首次使用需要准备什么。",
+    "先确认当前窗口和本机实例；只有使用模型时才需要配置模型。",
+    [
+      "左栏查看模型状态；需要时用「添加模型」配置，再选「测试默认模型」。",
+      "从左栏选择要查看的模块；打开顶部「操作指引」可直接读到该模块的说明。"
+    ],
+    "模型检测失败时先核对 API 地址、模型 ID 和 Key；反馈问题请勿附带 Key。"
+  ],
+  "overview": [
+    "总览",
+    "查看项目、记录与用量的全局概况。",
+    "不同实例各用自己的数据；先核对窗口中的实例名。",
+    [
+      "打开左栏「总览」，先确认统计区间和筛选条件，再查看对应指标。",
+      "核对单个项目时回到项目列表；需要排查程序异常时查看「运行日志」。"
+    ],
+    "统计为空可能是没有数据或筛选范围不符，先清除筛选再看。"
+  ],
+  "asset-map": [
+    "资产集群",
+    "浏览当前项目已保存的资产及其关联。",
+    "先选择一个有资产记录的项目。",
+    [
+      "打开「资产集群」，选择项目后按列表或集群查看已入库记录。",
+      "核对某一条记录时，展开对应条目并确认所属项目和来源。"
+    ],
+    "空列表时先确认项目是否选对、是否已有资产记录。"
+  ],
+  "web": [
+    "Web 工作流",
+    "管理 Web 项目并查看已有记录。",
+    "只为有权使用的目标建项目。若只想登记，不要勾选「创建后立即启动」。",
+    [
+      "打开展示项目的列表，点击「新建项目」，填写目标、名称和来源。",
+      "名称留空会使用主机名。创建成功后进入对应项目，失败时表单会保留。"
+    ],
+    "若项目名称已被占用（包括归档项目），打开已有项目或改名；HTTP 500 也可在「运行日志」核对。"
+  ],
+  "desktop": [
+    "客户端工作流",
+    "在独立列表中管理客户端项目及其工作区。",
+    "先核对软件归属及授权记录。若只想登记，不要勾选「创建后立即启动」。",
+    [
+      "从左栏打开「客户端工作流」，先确认选中的项目。",
+      "在项目详情查看记录；查看本地文件时先核对工作区路径。"
+    ],
+    "客户端与 Web 列表分别展示；找不到记录时先确认是否进了正确的模块。"
+  ],
+  "run": [
+    "项目详情",
+    "查看当前项目的对话、状态和已生成产物。",
+    "先核对详情标题和工作区，避免查看或操作错项目。",
+    [
+      "从列表进入需要核对的项目，先看状态，再打开已有的对话或文件。",
+      "如需排查程序问题，记下项目名和时间，再到「运行日志」筛选。"
+    ],
+    "项目详情和设置不是同一个视图；关闭指引会回到原来的页面。"
+  ],
+  "agents": [
+    "Agent 组",
+    "区分当前项目已有的分组记录和状态。",
+    "先确认所属工作流及项目。",
+    [
+      "在「Agent 组」查看对应项目的分组和状态。",
+      "如果需要核对状态来源，请与同一项目的时间线和运行日志对照。"
+    ],
+    "找不到记录时先检查项目和工作流筛选。"
+  ],
+  "orchestrate": [
+    "自主编排",
+    "查看已有编排记录及其状态。",
+    "确认选择的是预期项目。",
+    [
+      "先核对页面中的项目和已有记录。",
+      "区分等待、完成和失败状态；失败时到运行日志查同一时间段。"
+    ],
+    "本指引不提交或重试编排。"
+  ],
+  "files": [
+    "文件与预览",
+    "浏览当前项目的工作区文件和报告。",
+    "先选择项目，确认预览的是预期工作区。",
+    [
+      "在左栏「文件与预览」选择项目，再选取要查看的文件。",
+      "分享前检查文件是否包含密钥、账号信息或不应公开的项目数据。"
+    ],
+    "不支持预览时先核对文件类型；不要把包含凭据的原件发给他人。"
+  ],
+  "review": [
+    "改动审核",
+    "查看能审阅的改动记录和差异。",
+    "先确认项目、记录时间和待审核对象。",
+    [
+      "打开「改动审核」查看已有条目，选择对应记录并核对差异。",
+      "提交任何确认前先读清按钮及其影响；不确定时先关闭详情。"
+    ],
+    "没有条目不等于工作区没有变更；这里仅显示已记录、可审阅的条目。"
+  ],
+  "browser": [
+    "内置浏览器",
+    "在应用内查看手动浏览会话。",
+    "先确认是否打开的是正确窗口和会话。",
+    [
+      "打开「内置浏览器」，核对地址栏和当前标签页。",
+      "页面无法显示时，先确认本机网络与浏览器配置，再看运行日志。"
+    ],
+    "内置浏览器和系统浏览器的会话可能不同；对外截图前请遮盖敏感信息。"
+  ],
+  "takeover": [
+    "登录接管",
+    "查看需要用户亲自处理的登录提示。",
+    "只使用自己的授权账号，核对页面来源。",
+    [
+      "从「登录接管」核对请求对应的项目和网站。",
+      "只在可信的登录窗口输入私密信息；如果请求已经过期，关闭旧提示。"
+    ],
+    "不要把验证码、Cookie 或密码粘贴到对话、日志或反馈中。"
+  ],
+  "terminal": [
+    "终端",
+    "查看项目对应的本地终端和输出。",
+    "先确认当前会话、项目及工作目录。",
+    [
+      "进入「终端」，先读会话名称和目录，确认不是其他项目的终端。",
+      "排障时记录相关输出；对外反馈前去掉本机路径和凭据。"
+    ],
+    "终端上下文和项目选择可能不同，不能仅凭窗口标题判断目录。"
+  ],
+  "vault": [
+    "凭据库",
+    "管理本机保存的凭据和邮件发送配置。",
+    "请使用有权管理的账号，并核对当前应用实例。",
+    [
+      "从「凭据库」选择对应的配置类型；邮件配置请找「邮件发送凭据」。",
+      "保存后如需检查邮件配置，可在设置查看状态或手动发测试邮件。"
+    ],
+    "SMTP 授权码不是邮箱登录密码；不要把凭据写进项目备注或日志。"
+  ],
+  "skills": [
+    "Skills",
+    "查看本机已安装的技能及其说明。",
+    "安装前确认来源，检查说明及所需权限。",
+    [
+      "从左栏打开「Skills」，查看已安装条目及其用途。",
+      "只从可信来源添加内容；版本变更后核对模块列表。"
+    ],
+    "找不到条目时先确认是否装在了当前实例，并检查应用提示。"
+  ],
+  "market": [
+    "插件商城",
+    "浏览插件和本机安装状态。",
+    "确认插件来源、兼容版本及权限。",
+    [
+      "在「插件商城」查看条目说明和安装状态。",
+      "涉及导入或更新时，先确认发布来源及相关说明。"
+    ],
+    "插件没有出现时先检查当前实例和应用提示，不要连续重复导入。"
+  ],
+  "logs": [
+    "运行日志",
+    "按时间、级别或项目查看应用事件。",
+    "准备发生问题的时间、项目名和所在页面。",
+    [
+      "打开「运行日志」，按工作流、项目或关键字缩小范围，再刷新。",
+      "若当前版本提供「导出日志」，可用它保存筛选结果；分享前先检查敏感信息。"
+    ],
+    "项目无记录时也可查看全局日志；普通报错不代表程序崩溃。"
+  ],
+  "settings": [
+    "设置与更新",
+    "维护偏好并区分当前运行版本和待重启更新。",
+    "发布包与安装基线必须匹配；下载需要能访问发布来源。",
+    [
+      "打开「设置」，在「热更新」查看运行状态、签名更新和待重启状态。",
+      "同基线会检查更高的累计更新序号；无需逐个安装旧补丁。完成重启后再核对版本。"
+    ],
+    "已下载或待重启不表示已生效；签名或基线不匹配时不要尝试绕过校验。"
+  ]
+}
+  </script>
+  <script type="application/json" id="module-tour-data">
+{
+  "version": "r18-1",
+  "steps": [
+    {
+      "route": "#/home",
+      "selector": "",
+      "title": "欢迎使用 探途",
+      "body": "这是首次运行引导。它只高亮界面和切换页面，不会创建项目、启动任务或修改设置。"
+    },
+    {
+      "route": "#/home",
+      "selector": "#nav",
+      "title": "模块导航",
+      "body": "这里列出当前版本可用的模块。模块增加或删除后，列表指引会按真实导航同步。"
+    },
+    {
+      "route": "#/web",
+      "selector": "#wf-new-task",
+      "title": "新建项目",
+      "body": "从这里登记目标。只想登记时不要勾选自动启动；失败时表单会保留。"
+    },
+    {
+      "route": "#/web",
+      "selector": "#model-status",
+      "title": "模型状态",
+      "body": "使用模型前先确认供应商、模型和 Key；测试失败时先检查地址、模型 ID 和权限。"
+    },
+    {
+      "route": "#/files",
+      "selector": "#view",
+      "title": "文件与预览",
+      "body": "在这里查看当前项目的工作区文件和报告，分享前检查是否包含敏感信息。"
+    },
+    {
+      "route": "#/logs",
+      "selector": "#v1-lg-export",
+      "title": "日志导出",
+      "body": "导出日志支持运行日志、事件日志和全局日志三种范围。"
+    },
+    {
+      "route": "#/home",
+      "selector": "#open-settings",
+      "title": "设置与更新",
+      "body": "设置中可查看当前运行版本、待重启更新和签名补丁状态。"
+    },
+    {
+      "route": "#/home",
+      "selector": "#tb-guide",
+      "title": "列表操作指引",
+      "body": "这个入口会一直保留，可随时查看当前模块的用途、前置条件、步骤和常见问题。"
+    }
+  ]
+}
+
+  </script>
+  <script src="/static/shortcuts.js?v=3.1.13-seq20"></script>
+  <script src="/static/wait-tips.js?v=3.1.13-seq20"></script>
+  <script src="/static/xterm.js?v=3.1.13-seq20"></script>
+  <script src="/static/xterm-addon-fit.js?v=3.1.13-seq20"></script>
+  <script src="/static/browser-input.js?v=3.1.13-seq20"></script>
+   <script src="/static/license-gate.js?v=bound-code-1"></script>
+   <script src="/static/app-v1.js?v=3.1.13-seq20"></script>
+  <script src="/static/dock-v1.js?v=3.1.13-seq20"></script>
+  <script src="/static/composer-v1.js?v=3.1.13-seq20"></script>
+   <script src="/static/app.js?v=3.1.13-seq20"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.4.0",
+  "session_id": "cptf-demo-desktop-001",
+  "current_phase": "phase_4",
+  "scope": {
+    "target_name": "DemoMusic",
+    "target_version": "22.01",
+    "platforms": ["windows", "macos"],
+    "src_platform": "demoSRC",
+    "src_rules": {
+      "bounty_scope": "官方桌面客户端 22.x",
+      "forbidden_actions": ["dos", "真实用户数据"],
+      "data_redline": "只使用独立测试账号",
+      "rate_limit": "远端请求显式限速",
+      "scope_hosts": ["demomusic.example.com"]
+    },
+    "legal_clearance": true,
+    "clearance_at": "2026-11-09T02:00:00+00:00",
+    "clearance_by": "human-confirmed"
+  },
+  "phase_history": [
+    {"phase": "phase_0", "at": "2026-11-09T02:05:00+00:00", "result": "completed"},
+    {"phase": "phase_1", "at": "2026-11-09T02:40:00+00:00", "result": "completed"},
+    {"phase": "phase_2", "at": "2026-11-09T04:10:00+00:00", "result": "completed"},
+    {"phase": "phase_3", "at": "2026-11-09T07:30:00+00:00", "result": "completed"}
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "title": "URL Scheme 参数未校验",
+      "severity": "high",
+      "status": "reproduced",
+      "type": "CWE-78",
+      "impact": "诱导点击后可打开本地文件",
+      "evidence": "evidence/F1-poc.txt"
+    },
+    {
+      "id": "F2",
+      "title": "日志写入会话标识",
+      "severity": "medium",
+      "status": "draft",
+      "type": "CWE-532",
+      "impact": "尚未动态验证"
+    }
+  ]
+}
