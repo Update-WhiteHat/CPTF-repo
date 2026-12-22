@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-20T23:56:01+08:00",
+  "updated_at": "2026-12-23T01:06:06+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -42,6 +42,14 @@
       "sha256": "ca1ed9473df7979aecae1c1b8572b1977f87d0bd2d2447fa3ef9532f305288d1",
       "size": 12256042,
       "note": "探途热更新：取消累计 token/时长硬闸门与看门狗自动重派次数限制，Agent lane 在上下文交接后继续执行至覆盖链形成可信终态；同步更新受保护执行核心、Agent 组状态展示与相关脚本。版本号 v3.2.22。"
+    },
+    "CPTF-3.0.0-native-r20-mac-arm64-20261222": {
+      "seq": 1,
+      "version": "3.2.22",
+      "file": "updates/CPTF-3.2.22-hotfix-CPTF-3.0.0-native-r20-mac-arm64-20261222-seq1.zip",
+      "sha256": "3e656431b68d52e8ab3b8b7c61fcdef9305402522d13f7e7c94905600eaed8cf",
+      "size": 13484887,
+      "note": "探途 macOS arm64 受保护基线与签名热更新：r20-mac，版本 v3.2.22。"
     }
   }
 }
