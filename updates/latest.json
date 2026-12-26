@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-23T01:06:06+08:00",
+  "updated_at": "2026-12-26T15:49:29+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -50,6 +50,22 @@
       "sha256": "3e656431b68d52e8ab3b8b7c61fcdef9305402522d13f7e7c94905600eaed8cf",
       "size": 13484887,
       "note": "探途 macOS arm64 受保护基线与签名热更新：r20-mac，版本 v3.2.22。"
+    },
+    "CPTF-3.0.0-native-r34-admin-20261224": {
+      "seq": 8,
+      "version": "3.2.24",
+      "file": "updates/CPTF-3.2.24-hotfix-CPTF-3.0.0-native-r34-admin-20261224-seq8.zip",
+      "sha256": "22f3c959e6c24b7f60c119656b5b3694d98ac3621e3506d31c865a37889075fb",
+      "size": 1304969,
+      "note": "v3.2.24：按需 Burp 状态机（仅漏洞确认后需复现/留痕时走 Burp）、探途自启 Burp、自动点击启动向导/删除旧临时文件/MCP 请求与数据访问审批；版本号统一升级为 3.2.24 避免混淆。"
+    },
+    "CPTF-3.0.0-native-r34-user-20261224": {
+      "seq": 1,
+      "version": "3.2.24",
+      "file": "updates/CPTF-3.2.24-hotfix-CPTF-3.0.0-native-r34-user-20261224-seq1.zip",
+      "sha256": "ff8b691f05c199e673cadac2cae171c6423120070f326327efaf550aef63ca3a",
+      "size": 1304968,
+      "note": "v3.2.24：按需 Burp 状态机（仅漏洞确认后需复现/留痕时走 Burp）、探途自启 Burp、自动点击启动向导/删除旧临时文件/MCP 请求与数据访问审批；版本号统一升级为 3.2.24 避免混淆。"
     }
   }
 }
