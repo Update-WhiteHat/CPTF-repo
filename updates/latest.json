@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-26T16:02:24+08:00",
+  "updated_at": "2026-12-26T21:01:18+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -52,20 +52,20 @@
       "note": "探途 macOS arm64 受保护基线与签名热更新：r20-mac，版本 v3.2.22。"
     },
     "CPTF-3.0.0-native-r34-admin-20261224": {
-      "seq": 8,
-      "version": "3.2.24",
-      "file": "updates/CPTF-3.2.24-hotfix-CPTF-3.0.0-native-r34-admin-20261224-seq8.zip",
-      "sha256": "435e575312e0d0bf6ec0d531bad8929e18fa7ea0bc73fd1b01a4cbe335f6d2cc",
-      "size": 370636,
-      "note": "v3.2.24：按需 Burp 状态机（仅漏洞确认后需复现/留痕时走 Burp）、探途自启 Burp、自动点击启动向导/删除旧临时文件/MCP 请求与数据访问审批；版本号统一升级为 3.2.24 避免混淆。"
+      "seq": 9,
+      "version": "3.2.25",
+      "file": "updates/CPTF-3.2.25-hotfix-CPTF-3.0.0-native-r34-admin-20261224-seq9.zip",
+      "sha256": "72910653a6771342df565763fcf1b43b3027d39a9c160544d463f4d83b2ef8a9",
+      "size": 397982,
+      "note": "v3.2.25：修复 browser_eval 在表单提交/页面导航时 CDP 返回 Inspected target navigated or closed / Execution context was destroyed 导致整个 run 被判非重试失败的问题；现在作为工具级结果回传模型，run 继续执行。"
     },
     "CPTF-3.0.0-native-r34-user-20261224": {
-      "seq": 1,
-      "version": "3.2.24",
-      "file": "updates/CPTF-3.2.24-hotfix-CPTF-3.0.0-native-r34-user-20261224-seq1.zip",
-      "sha256": "9b3fc014287d8d38a056991cf702d52f80ff99901cbbcc7ee948b46c90f65734",
-      "size": 370636,
-      "note": "v3.2.24：按需 Burp 状态机（仅漏洞确认后需复现/留痕时走 Burp）、探途自启 Burp、自动点击启动向导/删除旧临时文件/MCP 请求与数据访问审批；版本号统一升级为 3.2.24 避免混淆。"
+      "seq": 2,
+      "version": "3.2.25",
+      "file": "updates/CPTF-3.2.25-hotfix-CPTF-3.0.0-native-r34-user-20261224-seq2.zip",
+      "sha256": "eb3d2b4db3cef9214d43c74dd4994b7abf98d36d5a1c0d3f6d5dfe88704ddd58",
+      "size": 397982,
+      "note": "v3.2.25：修复 browser_eval 在表单提交/页面导航时 CDP 返回 Inspected target navigated or closed / Execution context was destroyed 导致整个 run 被判非重试失败的问题；现在作为工具级结果回传模型，run 继续执行。"
     }
   }
 }
