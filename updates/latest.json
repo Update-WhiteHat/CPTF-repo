@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Update-WhiteHat/CPTF-repo",
-  "updated_at": "2026-12-27T10:55:37+08:00",
+  "updated_at": "2026-12-27T13:22:52+08:00",
   "channels": {
     "CPTF-3.0.0-native-r17-user-20261215": {
       "seq": 3,
@@ -52,20 +52,20 @@
       "note": "探途 macOS arm64 受保护基线与签名热更新：r20-mac，版本 v3.2.22。"
     },
     "CPTF-3.0.0-native-r34-admin-20261224": {
-      "seq": 10,
-      "version": "3.2.26",
-      "file": "updates/CPTF-3.2.26-hotfix-CPTF-3.0.0-native-r34-admin-20261224-seq10.zip",
-      "sha256": "8c4001598ccddba5f8035e35f3559ecdf8b5585563fc640c09582f849ef477f3",
-      "size": 399288,
-      "note": "v3.2.26：编排修复——browser._PointerError 改为 ValueError，browser_open/导航等工具错误不再终止整个 run；新增可信抓包 flag 监听：server_owned trusted_capture 命中 flag{...} 时自动登记 reproduced finding、写事件并暂停 run，避免已拿 flag 却继续空转/任务超时。"
+      "seq": 11,
+      "version": "3.2.27",
+      "file": "updates/CPTF-3.2.27-hotfix-CPTF-3.0.0-native-r34-admin-20261224-seq11.zip",
+      "sha256": "d361932f35736d8bf93f3954202ef2ac4baf1d0648cf637907873f41293f6240",
+      "size": 400320,
+      "note": "v3.2.27：全局工具异常边界热修——main 启动时幂等包装受保护核心 tools.execute，handler 任意未预期异常（ManualBrowserError/McpError/TakeoverError/RuntimeError 等）统一收敛为 ToolError 回传模型，不再穿透 executor 把整轮 run 判 failed；flag 监听补齐启动回填、服务端证据（http_probe/burp_replay/host_exec/win_com_exec）扫描与逐事件游标。"
     },
     "CPTF-3.0.0-native-r34-user-20261224": {
-      "seq": 3,
-      "version": "3.2.26",
-      "file": "updates/CPTF-3.2.26-hotfix-CPTF-3.0.0-native-r34-user-20261224-seq3.zip",
-      "sha256": "5626a46facb2eba2263aee653d9bd87066a62f50cb75e1e3fa6822f22d2e426c",
-      "size": 399288,
-      "note": "v3.2.26：编排修复——browser._PointerError 改为 ValueError，browser_open/导航等工具错误不再终止整个 run；新增可信抓包 flag 监听：server_owned trusted_capture 命中 flag{...} 时自动登记 reproduced finding、写事件并暂停 run，避免已拿 flag 却继续空转/任务超时。"
+      "seq": 4,
+      "version": "3.2.27",
+      "file": "updates/CPTF-3.2.27-hotfix-CPTF-3.0.0-native-r34-user-20261224-seq4.zip",
+      "sha256": "d638be3cc315079f8a9ca773cb5445fde632b0512b82d6a51b092ccbb2653a9d",
+      "size": 400320,
+      "note": "v3.2.27：全局工具异常边界热修——main 启动时幂等包装受保护核心 tools.execute，handler 任意未预期异常（ManualBrowserError/McpError/TakeoverError/RuntimeError 等）统一收敛为 ToolError 回传模型，不再穿透 executor 把整轮 run 判 failed；flag 监听补齐启动回填、服务端证据（http_probe/burp_replay/host_exec/win_com_exec）扫描与逐事件游标。"
     }
   }
 }
